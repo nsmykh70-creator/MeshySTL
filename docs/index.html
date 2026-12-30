@@ -75,9 +75,10 @@
 
   .art {
     background: linear-gradient(160deg, #172334, #0e1622);
-    border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
     box-shadow: 0 24px 60px rgba(0,0,0,.35);
   }
+  .art.shot img { display: block; width: 100%; height: auto; }
   .art svg { display: block; width: 100%; height: auto; }
   .art .cap { display: flex; gap: 8px; margin-top: 16px; }
   .art .dot { width: 10px; height: 10px; border-radius: 50%; background: #2a3442; }
@@ -193,41 +194,8 @@
         <p class="meta" data-i18n="meta">Один файл MeshySTL.exe · без установки · Windows 10/11</p>
       </div>
 
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 420 300" role="img">
-          <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/>
-            </linearGradient>
-            <radialGradient id="g2" cx=".5" cy=".4" r=".7">
-              <stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="210" cy="150" rx="190" ry="110" fill="url(#g2)"/>
-          <!-- bed -->
-          <path d="M70 236 L350 236 L310 262 L110 262 Z" fill="#0c1420" stroke="#243041"/>
-          <!-- base -->
-          <ellipse cx="210" cy="236" rx="82" ry="17" fill="#1d4ed8" opacity=".85"/>
-          <ellipse cx="210" cy="230" rx="82" ry="17" fill="#2f6fe0"/>
-          <!-- model: low-poly figure -->
-          <g fill="url(#g1)" stroke="#0b1017" stroke-width="1" stroke-linejoin="round">
-            <polygon points="210,58 248,92 226,108 194,108 172,92"/>
-            <polygon points="194,108 226,108 232,150 188,150"/>
-            <polygon points="172,92 194,108 170,150 156,132"/>
-            <polygon points="248,92 226,108 250,150 264,132"/>
-            <polygon points="188,150 232,150 244,214 176,214"/>
-            <polygon points="156,132 170,150 150,170 138,160"/>
-            <polygon points="264,132 250,150 270,170 282,160"/>
-            <polygon points="176,214 205,214 200,230 170,230"/>
-            <polygon points="215,214 244,214 250,230 220,230"/>
-          </g>
-          <!-- wire markers -->
-          <g stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 5" opacity=".8" fill="none">
-            <path d="M60 100 H120"/><path d="M300 80 H360"/>
-            <circle cx="210" cy="86" r="78"/>
-          </g>
-        </svg>
-        <div class="cap"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="art shot">
+        <img src="screenshot.png" alt="Окно программы Meshy → STL" width="1880" height="1018">
       </div>
     </div>
   </section>

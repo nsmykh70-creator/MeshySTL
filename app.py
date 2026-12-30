@@ -10,6 +10,9 @@ import time
 import tkinter as tk
 from tkinter import colorchooser, filedialog, messagebox, ttk
 
+# One BLAS thread keeps numpy import stable on PCs with little free memory
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+
 import cache_scan
 import meshy_decrypt
 
