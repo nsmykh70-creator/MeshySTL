@@ -1,0 +1,6 @@
+__pycache__/
+build/
+dist/
+*.pyc
+vendor/node.exe
+MeshySTL.exe
