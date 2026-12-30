@@ -4,6 +4,8 @@
 
 Сайт программы: https://nsmykh70-creator.github.io/MeshySTL/
 
+Пошаговое руководство: [GUIDE.md](GUIDE.md)
+
 ## Возможности
 
 - Поиск моделей `model.meshy` в кеше браузеров (Chrome, Chromium, Edge, Brave, Opera, Vivaldi, Yandex) по сигнатуре `MESHY.AI`.

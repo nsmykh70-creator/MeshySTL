@@ -164,6 +164,7 @@
     <nav class="links">
       <a href="#features" data-i18n="nav_features">Возможности</a>
       <a href="#how" data-i18n="nav_how">Как работает</a>
+      <a href="#guide" data-i18n="nav_guide">Инструкция</a>
       <a href="#specs" data-i18n="nav_specs">Технические данные</a>
       <a href="#download" data-i18n="nav_download">Скачать</a>
     </nav>
@@ -283,6 +284,47 @@
     </div>
   </section>
 
+  <section id="guide">
+    <div class="wrap">
+      <h2 data-i18n="guide_h">Пошаговая инструкция</h2>
+      <p class="sub" data-i18n="guide_sub">От картинки на meshy.ai до готового STL для слайсера.</p>
+      <div class="cards guide-cards">
+        <div class="card">
+          <h3 data-i18n="g1_t">1. Модель в Meshy</h3>
+          <p data-i18n="g1_d">Откройте meshy.ai в Chrome и войдите в аккаунт. Перейдите в Image to 3D, загрузите картинку объекта (PNG или JPG) и нажмите Generate. Генерация занимает от ~30 секунд до нескольких минут и тратит кредиты.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="g2_t">2. Откройте модель в просмотрщике</h3>
+          <p data-i18n="g2_d">Нажмите на готовую модель в рабочем пространстве и дождитесь, пока она загрузится. В этот момент Chrome сохраняет в кеш файл model.meshy. Не закрывайте Chrome.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="g3_t">3. Запустите программу</h3>
+          <p data-i18n="g3_d">Скачайте и запустите MeshySTL.exe. Если Windows покажет предупреждение SmartScreen, нажмите «Подробнее» → «Всё равно запустить».</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="g4_t">4. Найдите модель в кеше</h3>
+          <p data-i18n="g4_d">На вкладке «Кеш Chrome» нажмите «Найти модели в кеше Chrome». Щёлкните по строке — слева появится 3D-предпросмотр. Отметьте нужную модель галочкой.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="g5_t">5. Настройте печать</h3>
+          <p data-i18n="g5_d">Выберите принтер (Bambu Lab P1S), формат STL, максимальный размер (230 мм по умолчанию) и подставку. Нажмите «Проверить печать».</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="g6_t">6. Сохраните STL</h3>
+          <p data-i18n="g6_d">Нажмите «Сделать STL из отмеченных…», выберите папку и имя файла. Программа расшифрует модель, поставит её на Z=0 и отцентрирует по XY.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="g7_t">7. Откройте в слайсере</h3>
+          <p data-i18n="g7_d">Импортируйте STL в Bambu Studio, OrcaSlicer или PrusaSlicer. Модель уже в миллиметрах. Добавьте поддержки при необходимости, нарежьте и печатайте.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="g8_t">Модель не нашлась в кеше?</h3>
+          <p data-i18n="g8_d">Откройте модель на meshy.ai в том же браузере ещё раз и повторите поиск. Или скопируйте ссылку на model.meshy из Chrome (F12 → Сеть) и вставьте её на вкладке «Ссылка».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="specs">
     <div class="wrap">
       <h2 data-i18n="specs_h">Технические данные</h2>
@@ -340,7 +382,16 @@
 const I18N = {
   ru: {
     nav_features: "Возможности", nav_how: "Как работает", nav_specs: "Технические данные",
-    nav_download: "Скачать", nav_releases: "Релизы", nav_issues: "Сообщить о проблеме",
+    nav_guide: "Инструкция", nav_download: "Скачать", nav_releases: "Релизы", nav_issues: "Сообщить о проблеме",
+    guide_h: "Пошаговая инструкция", guide_sub: "От картинки на meshy.ai до готового STL для слайсера.",
+    g1_t: "1. Модель в Meshy", g1_d: "Откройте meshy.ai в Chrome и войдите в аккаунт. Перейдите в Image to 3D, загрузите картинку объекта (PNG или JPG) и нажмите Generate. Генерация занимает от ~30 секунд до нескольких минут и тратит кредиты.",
+    g2_t: "2. Откройте модель в просмотрщике", g2_d: "Нажмите на готовую модель в рабочем пространстве и дождитесь, пока она загрузится. В этот момент Chrome сохраняет в кеш файл model.meshy. Не закрывайте Chrome.",
+    g3_t: "3. Запустите программу", g3_d: "Скачайте и запустите MeshySTL.exe. Если Windows покажет предупреждение SmartScreen, нажмите «Подробнее» → «Всё равно запустить».",
+    g4_t: "4. Найдите модель в кеше", g4_d: "На вкладке «Кеш Chrome» нажмите «Найти модели в кеше Chrome». Щёлкните по строке — слева появится 3D-предпросмотр. Отметьте нужную модель галочкой.",
+    g5_t: "5. Настройте печать", g5_d: "Выберите принтер (Bambu Lab P1S), формат STL, максимальный размер (230 мм по умолчанию) и подставку. Нажмите «Проверить печать».",
+    g6_t: "6. Сохраните STL", g6_d: "Нажмите «Сделать STL из отмеченных…», выберите папку и имя файла. Программа расшифрует модель, поставит её на Z=0 и отцентрирует по XY.",
+    g7_t: "7. Откройте в слайсере", g7_d: "Импортируйте STL в Bambu Studio, OrcaSlicer или PrusaSlicer. Модель уже в миллиметрах. Добавьте поддержки при необходимости, нарежьте и печатайте.",
+    g8_t: "Модель не нашлась в кеше?", g8_d: "Откройте модель на meshy.ai в том же браузере ещё раз и повторите поиск. Или скопируйте ссылку на model.meshy из Chrome (F12 → Сеть) и вставьте её на вкладке «Ссылка».",
     tag: "Windows · 3D-печать · Bambu Lab P1S",
     h1: "Модели <span>Meshy</span> —<br>в STL за один шаг",
     lead: "Программа находит модели <b>.meshy</b> в кеше браузера или скачивает по ссылке, расшифровывает их, показывает 3D-предпросмотр и сохраняет в STL, OBJ или PLY — сразу для слайсера.",
@@ -374,7 +425,16 @@ const I18N = {
   },
   en: {
     nav_features: "Features", nav_how: "How it works", nav_specs: "Specs",
-    nav_download: "Download", nav_releases: "Releases", nav_issues: "Report an issue",
+    nav_guide: "Guide", nav_download: "Download", nav_releases: "Releases", nav_issues: "Report an issue",
+    guide_h: "Step-by-step guide", guide_sub: "From an image on meshy.ai to an STL file for your slicer.",
+    g1_t: "1. Make a model in Meshy", g1_d: "Open meshy.ai in Chrome and sign in. Go to Image to 3D, upload a picture of the object (PNG or JPG) and press Generate. Generation takes ~30 seconds to a few minutes and uses credits.",
+    g2_t: "2. Open the model in the viewer", g2_d: "Click the finished model in the workspace and wait until it loads. Chrome then saves model.meshy to its cache. Keep Chrome open.",
+    g3_t: "3. Run the app", g3_d: "Download and run MeshySTL.exe. If Windows shows a SmartScreen warning, press «More info» → «Run anyway».",
+    g4_t: "4. Find the model in the cache", g4_d: "On the «Chrome cache» tab press «Find models in Chrome cache». Click a row to see the 3D preview. Tick the model you need.",
+    g5_t: "5. Set up printing", g5_d: "Choose the printer (Bambu Lab P1S), format STL, max size (230 mm by default) and a base. Press «Check print».",
+    g6_t: "6. Save the STL", g6_d: "Press «Make STL from checked…» and choose a folder and file name. The app decrypts the model, places it at Z=0 and centers it on XY.",
+    g7_t: "7. Open it in the slicer", g7_d: "Import the STL into Bambu Studio, OrcaSlicer or PrusaSlicer. The model is already in millimetres. Add supports if needed, slice and print.",
+    g8_t: "Model not found in the cache?", g8_d: "Open the model on meshy.ai in the same browser again and search again. Or copy the model.meshy link from Chrome (F12 → Network) and paste it on the «Link» tab.",
     tag: "Windows · 3D printing · Bambu Lab P1S",
     h1: "Meshy models —<br><span>STL</span> in one step",
     lead: "The app finds <b>.meshy</b> models in your browser cache or downloads them by link, decrypts them, shows a 3D preview and saves them as STL, OBJ or PLY — ready for the slicer.",
