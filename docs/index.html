@@ -78,7 +78,17 @@
     border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
     box-shadow: 0 24px 60px rgba(0,0,0,.35);
   }
-  .art.shot img { display: block; width: 100%; height: auto; }
+  .art.shot img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  .lightbox {
+    border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh;
+    overflow: visible;
+  }
+  .lightbox::backdrop { background: rgba(4,8,14,.88); }
+  .lightbox img {
+    display: block; max-width: 96vw; max-height: 92vh; width: auto; height: auto;
+    border: 1px solid var(--border); border-radius: 12px; cursor: zoom-out;
+    box-shadow: 0 24px 80px rgba(0,0,0,.6);
+  }
   .art svg { display: block; width: 100%; height: auto; }
   .art .cap { display: flex; gap: 8px; margin-top: 16px; }
   .art .dot { width: 10px; height: 10px; border-radius: 50%; background: #2a3442; }
@@ -196,7 +206,7 @@
       </div>
 
       <div class="art shot">
-        <img src="screenshot.png" alt="Окно программы Meshy → STL" width="1880" height="1018">
+        <img id="shot" src="screenshot.png" alt="Окно программы Meshy → STL" width="1880" height="1018" title="Нажмите, чтобы увеличить">
       </div>
     </div>
   </section>
@@ -368,6 +378,10 @@
   </section>
 </main>
 
+<dialog class="lightbox" id="lightbox" aria-label="Увеличенный скриншот">
+  <img src="screenshot.png" alt="Окно программы Meshy → STL">
+</dialog>
+
 <footer>
   <div class="wrap">
     <span>Meshy → STL</span>
@@ -489,6 +503,16 @@ function setLang(lang) {
 document.querySelectorAll(".lang button").forEach(b => {
   b.addEventListener("click", () => setLang(b.dataset.lang));
 });
+
+const shot = document.getElementById("shot");
+const lightbox = document.getElementById("lightbox");
+if (shot && lightbox) {
+  shot.addEventListener("click", () => {
+    if (typeof lightbox.showModal === "function") lightbox.showModal();
+    else window.open("screenshot.png", "_blank");
+  });
+  lightbox.addEventListener("click", () => lightbox.close());
+}
 
 let saved = null;
 try { saved = localStorage.getItem("meshy_site_lang"); } catch (e) {}
