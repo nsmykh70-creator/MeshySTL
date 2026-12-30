@@ -13,10 +13,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check out the tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -46,8 +46,9 @@ jobs:
       - name: Self-test the exe
         shell: pwsh
         run: |
-          .\dist\MeshySTL.exe --selftest selftest.txt
-          Get-Content selftest.txt
+          $p = Start-Process -FilePath "dist\MeshySTL.exe" -ArgumentList "--selftest", "selftest.txt" -Wait -PassThru
+          if (Test-Path selftest.txt) { Get-Content selftest.txt }
+          if ($p.ExitCode -ne 0) { throw "Self-test exited with code $($p.ExitCode)" }
           if (-not (Select-String -Path selftest.txt -Pattern "^OK$" -Quiet)) { throw "Self-test failed" }
 
       - name: Upload the exe to the release
