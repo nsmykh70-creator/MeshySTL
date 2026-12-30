@@ -357,6 +357,15 @@ STRINGS = {
 }
 
 
+def app_icon_path():
+    """Path to the window/taskbar icon (inside the exe bundle or next to the source)."""
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        p = os.path.join(sys._MEIPASS, "assets", "app.ico")
+        if os.path.isfile(p):
+            return p
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "app.ico")
+
+
 def settings_dir():
     base = os.environ.get("APPDATA") or os.path.expanduser("~")
     return os.path.join(base, "MeshySTL")
@@ -501,6 +510,7 @@ class App(tk.Tk):
         self.lang_var = tk.StringVar(value=dict(LANGS)[self.lang])
         self._build_ui()
         self.title(self.t("window_title"))
+        self._set_icon()
         self.status_text = self.t("status_ready")
         self.status.config(text=self.status_text)
         self._place_window()
@@ -547,6 +557,16 @@ class App(tk.Tk):
     def _on_close(self):
         self._save_prefs()
         self.destroy()
+
+    def _set_icon(self):
+        """Show the app icon on the title bar and taskbar instead of the default Tk feather."""
+        try:
+            self.iconbitmap(default=app_icon_path())
+        except Exception:
+            try:
+                self.iconbitmap(app_icon_path())
+            except Exception:
+                pass
 
     def _place_window(self):
         """Open the window so that all controls are visible on this screen."""

@@ -38,7 +38,7 @@ python app.py
 
 ```bash
 python -m PyInstaller --noconfirm --onefile --windowed --name MeshySTL ^
-  --add-data "vendor;vendor" ^
+  --icon "assetspp.ico" --add-data "vendor;vendor" --add-data "assets;assets" ^
   --exclude-module matplotlib --exclude-module scipy --exclude-module pandas app.py
 ```
 
@@ -54,6 +54,7 @@ python -m PyInstaller --noconfirm --onefile --windowed --name MeshySTL ^
 | `preview.py` | 3D-предпросмотр |
 | `cache_scan.py` | Поиск моделей в кеше браузеров |
 | `docs/` | Сайт программы (GitHub Pages) |
+| `assets/app.ico`, `assets/app.png` | Иконка программы |
 
 ## English
 
