@@ -44,6 +44,15 @@ python -m PyInstaller --noconfirm --onefile --windowed --name MeshySTL ^
 
 Файлы `vendor\decrypt.mjs`, `vendor\mesh_loader.js`, `vendor\mesh_loader.wasm` — загрузчик Meshy. `vendor\node.exe` в репозиторий не входит: он встроен в готовый exe.
 
+## Выпуск новой версии
+
+Тег `v*` запускает сборку на GitHub Actions (`.github/workflows/release.yml`): workflow ставит Python, скачивает `node.exe` в `vendor`, собирает `MeshySTL.exe`, проверяет его через `--selftest` и сам прикрепляет exe к релизу тега.
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
+
 ## Файлы
 
 | Файл | Назначение |
