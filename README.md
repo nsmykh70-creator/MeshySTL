@@ -1,10 +1,16 @@
 # Meshy → STL
 
+![Meshy → STL](docs/screenshot.png)
+
 **Meshy → STL** — Windows-программа для расшифровки моделей Meshy (`.meshy`) в STL, OBJ и PLY и подготовки их к печати на Bambu Lab P1S.
 
 Сайт программы: https://nsmykh70-creator.github.io/MeshySTL/
 
+Скачать: [MeshySTL.exe](https://github.com/nsmykh70-creator/MeshySTL/releases/latest/download/MeshySTL.exe)
+
 Пошаговое руководство: [GUIDE.md](GUIDE.md)
+
+Темы: Meshy, Meshy AI, `.meshy`, STL, 3D-печать, Bambu Lab P1S, Bambu Studio, OrcaSlicer, PrusaSlicer, Windows.
 
 ## Возможности
 
@@ -40,7 +46,7 @@ python app.py
 
 ```bash
 python -m PyInstaller --noconfirm --onefile --windowed --name MeshySTL ^
-  --icon "assetspp.ico" --add-data "vendor;vendor" --add-data "assets;assets" ^
+  --icon "assets/app.ico" --add-data "vendor;vendor" --add-data "assets;assets" ^
   --exclude-module matplotlib --exclude-module scipy --exclude-module pandas app.py
 ```
 
@@ -76,5 +82,7 @@ git push origin v1.0.1
 - Base: round, square, oval, quadrilateral or none; size, thickness and colour are adjustable.
 - Printability check and printer presets (Bambu Lab P1S/X1C, Ender 3, and more).
 - Dark and light theme, 5 languages, saved settings.
+
+Site: https://nsmykh70-creator.github.io/MeshySTL/
 
 Download: [MeshySTL.exe](https://github.com/nsmykh70-creator/MeshySTL/releases/latest/download/MeshySTL.exe)
