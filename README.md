@@ -2,6 +2,8 @@
 
 ![Meshy → STL](docs/screenshot.png)
 
+Короткое видео (55 с, вертикальное): [docs/shorts.mp4](docs/shorts.mp4)
+
 **Meshy → STL** — Windows-программа для расшифровки моделей Meshy (`.meshy`) в STL, OBJ и PLY и подготовки их к печати на Bambu Lab P1S.
 
 Сайт программы: https://nsmykh70-creator.github.io/MeshySTL/
@@ -71,6 +73,8 @@ git push origin v1.0.1
 | `preview.py` | 3D-предпросмотр |
 | `cache_scan.py` | Поиск моделей в кеше браузеров |
 | `docs/` | Сайт программы (GitHub Pages) |
+| `docs/shorts.mp4` | Короткое видео о программе (Shorts) |
+| `SHORTS.md` | Сценарий короткого видео |
 | `assets/app.ico`, `assets/app.png` | Иконка программы |
 
 ## English
@@ -82,6 +86,8 @@ git push origin v1.0.1
 - Base: round, square, oval, quadrilateral or none; size, thickness and colour are adjustable.
 - Printability check and printer presets (Bambu Lab P1S/X1C, Ender 3, and more).
 - Dark and light theme, 5 languages, saved settings.
+
+Short video (55 s, vertical): [docs/shorts.mp4](docs/shorts.mp4)
 
 Site: https://nsmykh70-creator.github.io/MeshySTL/
 
